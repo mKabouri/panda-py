@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Releases before 1.0.0 are documented in the
 [GitHub releases](https://github.com/JeanElsner/panda-py/releases).
 
+## [Unreleased]
+
+### Fixed
+
+- The `tutorial` and `motion` notebooks passed `stiffness` to `move_to_pose()`,
+  which takes a Cartesian `impedance` matrix instead, so those cells raised a
+  `TypeError`. They now pass `impedance`. The `motion` notebook also labelled
+  the axes of the wrong plot.
+- The API documentation was hard to read: pybind11 signatures spelled out every
+  type in full (`typing.Annotated[numpy.typing.ArrayLike, numpy.float64,
+  "[7, 1]"]`), printed default matrices as numpy array literals and crammed
+  overloads into a numbered list in the docstring. A small Sphinx extension
+  (`docs/_ext/pybind_signatures.py`) now shortens the types (`ArrayLike[7]`,
+  `float`), shows array defaults as `...` and gives each overload its own
+  signature line.
+
 ## [1.1.1] - 2026-10-01
 
 Fixes a deadlock in `stop_controller()` and control loop stalls caused by
